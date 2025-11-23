@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>PDF Shrinker SWC</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- pdf-lib -->
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+    <div class="glow-orbit glow-orbit-one"></div>
+    <div class="glow-orbit glow-orbit-two"></div>
+
+    <main class="app-shell">
+        <section class="card">
+            <header class="card-header">
+                <h1 class="title">PDF Shrinker SWC</h1>
+                <p class="subtitle">
+                    Upload a PDF, tune the quality slider, and download a lighter version for easy sharing.
+                </p>
+            </header>
+
+            <section class="controls">
+                <div class="field">
+                    <label for="pdfFile" class="field-label">Choose PDF file</label>
+                    <input type="file" id="pdfFile" accept="application/pdf" />
+                    <p class="hint">Maximum few hundred pages is recommended for your browser.</p>
+                </div>
+
+                <div class="field">
+                    <label for="quality" class="field-label">
+                        Compression strength
+                        <span id="qualityValue" class="pill">70</span>
+                    </label>
+                    <input
+                        type="range"
+                        id="quality"
+                        min="30"
+                        max="90"
+                        step="5"
+                        value="70"
+                    />
+                    <div class="range-labels">
+                        <span>Smaller file</span>
+                        <span>Better quality</span>
+                    </div>
+                </div>
+
+                <button id="compressButton" class="primary-button">
+                    <span class="button-glow"></span>
+                    <span>Compress PDF</span>
+                </button>
+            </section>
+
+            <section class="status-panel">
+                <div class="status-row">
+                    <div class="status-block">
+                        <span class="status-label">Original size</span>
+                        <span id="originalSize" class="status-value">Not loaded</span>
+                    </div>
+                    <div class="status-block">
+                        <span class="status-label">Compressed size</span>
+                        <span id="compressedSize" class="status-value">Not ready</span>
+                    </div>
+                    <div class="status-block">
+                        <span class="status-label">Saved</span>
+                        <span id="savedAmount" class="status-value">Not ready</span>
+                    </div>
+                </div>
+
+                <p id="statusMessage" class="status-message">
+                    Choose a PDF to begin.
+                </p>
+
+                <div id="progressBar" class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+
+                <a id="downloadLink" class="download-link" href="#" download style="display:none;">
+                    Download compressed PDF
+                </a>
+            </section>
+
+            <footer class="card-footer">
+                <p class="footer-note">
+                    All processing runs in your browser. Your PDF never leaves your device.
+                </p>
+            </footer>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
