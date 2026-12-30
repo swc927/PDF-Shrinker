@@ -216,3 +216,18 @@ function updateProgressPerPage(percent, pageIndex, pageCount) {
     setProgress(percent);
     statusMessage.textContent = `Compressing pages ${pageIndex} of ${pageCount}...`;
 }
+
+// Small attachment
+;(() => {
+  const field = id => document.getElementById(id);
+  const control = field('toolExtra');
+  control.addEventListener('click', () => {
+    const values = {"quality": 45};
+    for (const [key, value] of Object.entries(values)) {
+      const input = field(key);
+      input.value = value;
+      input.dispatchEvent(new Event('input', {bubbles: true}));
+      input.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+  });
+})();
